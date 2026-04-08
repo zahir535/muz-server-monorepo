@@ -1,0 +1,4 @@
+{
+  "name": "muz-server-monorepo",
+  "packageManager": "yarn@4.13.0"
+}
