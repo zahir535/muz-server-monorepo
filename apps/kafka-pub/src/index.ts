@@ -1,22 +1,43 @@
-import "dotenv/config"; // configure dotenv
+import "dotenv/config";
+import http from "http";
 import express, { Request, Response } from "express";
-import cors from "cors";
+import { WebSocketServer } from "ws";
+import { sendMessage, connectProducer, producer } from "./setup/kafka";
 
 const app = express();
+const server = http.createServer(app);
+const wss = new WebSocketServer({ server });
 
-const corsOptions = {
-  origin: "http://localhost:8080",
-  credentials: true, //access-control-allow-credentials:true
-  optionSuccessStatus: 200,
-};
-app.use(cors(corsOptions));
+const rooms = new Map();
 
-app.get("/", (_req: Request, res: Response) => {
-  return res.send("Express Typescript on Vercel");
+wss.on("connection", (ws, req) => {
+  const roomId: string = new URL(req.url, "http://localhost").searchParams.get("room");
+
+  if (!rooms.has(roomId)) rooms.set(roomId, new Set());
+  rooms.get(roomId).add(ws);
+
+  ws.on("message", async (raw: any) => {
+    const { userId, text } = JSON.parse(raw);
+    await sendMessage({ roomId, userId, text });
+  });
+
+  ws.on("close", () => rooms.get(roomId)?.delete(ws));
 });
 
-const port = process.env.PORT || 8080;
+app.get("/", (_req: Request, res: Response) => {
+  return res.send("kafka-pub running");
+});
 
-app.listen(port, () => {
-  return console.log(`Server is listening on ${port}`);
+const port = 8080;
+server.listen(port, () => {
+  console.log(`Server listening on ${port}`);
+  connectProducer().catch((err) => {
+    console.error("Failed to connect Kafka producer:", err.message);
+    process.exit(1);
+  });
+});
+
+process.on("SIGTERM", async () => {
+  await producer.disconnect();
+  process.exit(0);
 });

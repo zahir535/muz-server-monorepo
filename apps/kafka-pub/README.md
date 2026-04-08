@@ -1,24 +1,37 @@
 # kafka-pub
 
-  <!-- "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^17.2.0",
-    "express": "^5.1.0"
-  },
-  "devDependencies": {
-    "@types/body-parser": "^1.19.6",
-    "@types/cors": "^2.8.19",
-    "@types/express": "^5.0.3",
-    "@types/node": "^24.1.0",
-    "nodemon": "^3.1.10",
-    "pre-commit": "^1.2.2",
-    "rimraf": "^6.0.1",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.8.3"
-  }, -->
+### Testing on Postman
 
-yarn workspace kafka-pub add cors dotenv express
+```javascript
+// on Postman, connect to websocket to publish:
+ws://localhost:8080?room=<room-id>
+
+// then send message with object structure of
+{
+  "userId": "user-002",
+  "text": "the message"
+}
+
+```
+
+### Setup of the server
+
+```javascript
+// on Postman, connect to websocket to consume:
+ws://localhost:5430?room=<room-id>
+
+// receive the message and structure it in the UI of the client if needed
+
+```
+
+```javascript
+// packages used
+yarn workspace kafka-pub add cors dotenv express ws kafkajs
 
 yarn workspace kafka-pub add -D @types/body-parser @types/cors @types/express @types/node nodemon pre-commit rimraf ts-node typescript
 
+
+// running the server
 yarn workspace kafka-pub start
+
+```

@@ -1,7 +1,7 @@
 {
   "name": "kafka-pub",
   "version": "1.0.0",
-  "description": "Util functions & Reday to use functions from node packages.",
+  "description": "Server to publish kafka topic messages.",
   "main": "src/index.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -15,12 +15,15 @@
   "dependencies": {
     "cors": "^2.8.6",
     "dotenv": "^17.4.1",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "kafkajs": "^2.2.4",
+    "ws": "^8.20.0"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^25.5.2",
+    "@types/ws": "^8",
     "nodemon": "^3.1.14",
     "pre-commit": "^1.2.2",
     "rimraf": "^6.1.3",
