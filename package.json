@@ -1,4 +1,8 @@
 {
   "name": "muz-server-monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
   "packageManager": "yarn@4.13.0"
 }
