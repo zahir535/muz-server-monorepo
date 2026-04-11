@@ -1,0 +1,18 @@
+{
+  "name": "scripts",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "mock": "ts-node src/mock-conversation.ts",
+    "load-test": "ts-node src/load-test.ts"
+  },
+  "dependencies": {
+    "ws": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "@types/ws": "^8",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.2"
+  }
+}
